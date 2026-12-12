@@ -1,0 +1,13 @@
+{
+  // Bot de WhatsApp "Asesoría IMSS". Los secretos (WHATSAPP_TOKEN, PHONE_NUMBER_ID,
+  // APP_SECRET, VERIFY_TOKEN, XAI_API_KEY) se guardan en Cloudflare, no aquí.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "bot-imss",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": false }],
+  "kv_namespaces": [{ "binding": "MENSAJES", "id": "c9baf7714166468bbafe3f450def6e89" }],
+  "vars": { "MODELO": "grok-4.20-0309-non-reasoning" },
+  "services": [{ "binding": "CALCULADORA", "service": "calculadora-imss" }],
+  "observability": { "enabled": true }
+}
