@@ -1,0 +1,15 @@
+{
+  // Bot de WhatsApp de NexusTechHub. Los secretos (APP_SECRET, PHONE_NUMBER_ID,
+  // VERIFY_TOKEN, WHATSAPP_TOKEN, XAI_API_KEY) ya están guardados en Cloudflare
+  // y se conservan al publicar.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "webhook-whatsapp",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.txt"], "fallthrough": false }],
+  "kv_namespaces": [{ "binding": "MENSAJES", "id": "558870e8db5b4999a12d7ec4e0324b9b" }],
+  "vars": { "MODELO": "grok-4.20-0309-non-reasoning" },
+  // La calculadora IMSS (Worker "calculadora-imss" de esta misma cuenta)
+  "services": [{ "binding": "CALCULADORA", "service": "calculadora-imss" }],
+  "observability": { "enabled": true }
+}
