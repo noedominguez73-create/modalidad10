@@ -6,27 +6,15 @@
  * v3.2 - Con divisiones ocupacionales y múltiples períodos de pago
  */
 
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { uma as UMA_DATA, salariosMinimos as SALARIOS_DATA, cuotaSocial as CUOTA_SOCIAL_DATA, divisionesOcupacionales as DIVISIONES_DATA } from './datos.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 // Cargar datos dinámicos de la base de datos
 function cargarDatosReferencia() {
   try {
-    const umaPath = join(__dirname, '..', 'database', 'uma.json');
-    const salariosPath = join(__dirname, '..', 'database', 'salarios-minimos.json');
-    const cuotaSocialPath = join(__dirname, '..', 'database', 'cuota-social.json');
-
-    const umaData = JSON.parse(readFileSync(umaPath, 'utf8'));
-    const salariosData = JSON.parse(readFileSync(salariosPath, 'utf8'));
-    let cuotaSocialData = null;
-
-    if (existsSync(cuotaSocialPath)) {
-      cuotaSocialData = JSON.parse(readFileSync(cuotaSocialPath, 'utf8'));
-    }
+    const umaData = UMA_DATA;
+    const salariosData = SALARIOS_DATA;
+    const cuotaSocialData = CUOTA_SOCIAL_DATA || null;
 
     const anioActual = new Date().getFullYear().toString();
     const uma = umaData.historico[anioActual] || umaData.historico['2026'];
@@ -119,9 +107,8 @@ function cargarDivisiones() {
   if (divisionesOcupacionales) return divisionesOcupacionales;
 
   try {
-    const path = join(__dirname, '..', 'database', 'divisiones-ocupacionales.json');
-    if (existsSync(path)) {
-      divisionesOcupacionales = JSON.parse(readFileSync(path, 'utf8'));
+    if (DIVISIONES_DATA) {
+      divisionesOcupacionales = DIVISIONES_DATA;
       return divisionesOcupacionales;
     }
   } catch (e) {

@@ -1,0 +1,15 @@
+{
+  // Calculadora IMSS en Cloudflare Workers (plan gratuito).
+  // Despliegue: npm run cf:deploy  (o conectando este repositorio en Workers Builds)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "calculadora-imss",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health"]
+  },
+  "observability": { "enabled": true }
+}

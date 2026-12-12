@@ -1,11 +1,14 @@
 import { useState, useEffect, useRef } from 'react'
+
+// En Cloudflare solo van las calculadoras: sin IA, CRM ni panel de administración
+const SOLO_CALCULADORA = import.meta.env.VITE_PLATAFORMA === 'cloudflare'
 import CRM from './CRM'
 
 const UMA_2025 = 113.14
 const TOPE_25_UMAS = 25 * UMA_2025
 
 function App() {
-  const [activeTab, setActiveTab] = useState('chat')
+  const [activeTab, setActiveTab] = useState(SOLO_CALCULADORA ? 'mod10' : 'chat')
   const [datos, setDatos] = useState({
     fechaNacimiento: '',
     semanasActuales: '',
@@ -149,6 +152,7 @@ function App() {
 
   // Cargar settings al inicio
   useEffect(() => {
+    if (SOLO_CALCULADORA) return
     cargarSettings()
     cargarValoresActualizables()
     cargarTraining()
@@ -545,9 +549,11 @@ function App() {
       </header>
 
       <nav className="tabs">
-        <button className={activeTab === 'chat' ? 'active' : ''} onClick={() => setActiveTab('chat')}>
-          Asesor IA
-        </button>
+        {!SOLO_CALCULADORA && (
+          <button className={activeTab === 'chat' ? 'active' : ''} onClick={() => setActiveTab('chat')}>
+            Asesor IA
+          </button>
+        )}
         <button className={activeTab === 'form' ? 'active' : ''} onClick={() => setActiveTab('form')}>
           Mod 40
         </button>
@@ -563,15 +569,19 @@ function App() {
         <button className={activeTab === 'info' ? 'active' : ''} onClick={() => setActiveTab('info')}>
           Info Legal
         </button>
-        <button className={activeTab === 'crm' ? 'active' : ''} onClick={() => setActiveTab('crm')}>
-          CRM
-        </button>
-        <button className={activeTab === 'config' ? 'active' : ''} onClick={() => setActiveTab('config')}>
-          Config
-        </button>
-        <button className={activeTab === 'training' ? 'active' : ''} onClick={() => setActiveTab('training')}>
-          Entrenar IA
-        </button>
+        {!SOLO_CALCULADORA && (
+          <>
+            <button className={activeTab === 'crm' ? 'active' : ''} onClick={() => setActiveTab('crm')}>
+              CRM
+            </button>
+            <button className={activeTab === 'config' ? 'active' : ''} onClick={() => setActiveTab('config')}>
+              Config
+            </button>
+            <button className={activeTab === 'training' ? 'active' : ''} onClick={() => setActiveTab('training')}>
+              Entrenar IA
+            </button>
+          </>
+        )}
       </nav>
 
       <main>

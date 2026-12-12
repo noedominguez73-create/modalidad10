@@ -9,25 +9,14 @@
  * v3.5 - Carga dinámica de UMA y tasas CEAV
  */
 
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { uma as UMA_DATA, cesantiaVejez as CEAV_DATA } from './datos.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 // Cargar datos dinámicos de la base de datos
 function cargarDatosReferencia() {
   try {
-    const umaPath = join(__dirname, '..', 'database', 'uma.json');
-    const ceavPath = join(__dirname, '..', 'database', 'cesantia-vejez.json');
-
-    const umaData = JSON.parse(readFileSync(umaPath, 'utf8'));
-    let ceavData = null;
-
-    if (existsSync(ceavPath)) {
-      ceavData = JSON.parse(readFileSync(ceavPath, 'utf8'));
-    }
+    const umaData = UMA_DATA;
+    const ceavData = CEAV_DATA || null;
 
     const anioActual = new Date().getFullYear().toString();
     const uma = umaData.historico[anioActual] || umaData.historico['2026'];

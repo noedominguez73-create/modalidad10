@@ -9,25 +9,14 @@
  * v3.5 - Carga dinámica de cuotas desde base de datos
  */
 
-import { readFileSync, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { uma as UMA_DATA, modalidad33Cuotas as CUOTAS_MOD33_DATA } from './datos.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 // Cargar datos de referencia desde la base de datos
 function cargarDatosReferencia() {
   try {
-    const umaPath = join(__dirname, '..', 'database', 'uma.json');
-    const cuotasPath = join(__dirname, '..', 'database', 'modalidad-33-cuotas.json');
-
-    const umaData = JSON.parse(readFileSync(umaPath, 'utf8'));
-    let cuotasData = null;
-
-    if (existsSync(cuotasPath)) {
-      cuotasData = JSON.parse(readFileSync(cuotasPath, 'utf8'));
-    }
+    const umaData = UMA_DATA;
+    const cuotasData = CUOTAS_MOD33_DATA || null;
 
     const anioActual = new Date().getFullYear().toString();
     const uma = umaData.historico[anioActual] || umaData.historico['2026'];

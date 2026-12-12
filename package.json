@@ -17,7 +17,10 @@
     "pm2:stop": "pm2 stop calculadora-imss",
     "pm2:restart": "pm2 reload calculadora-imss",
     "pm2:logs": "pm2 logs calculadora-imss",
-    "pm2:status": "pm2 status"
+    "pm2:status": "pm2 status",
+    "cf:build": "cd client && npm install && VITE_PLATAFORMA=cloudflare npm run build",
+    "cf:dev": "npm run cf:build && wrangler dev",
+    "cf:deploy": "npm run cf:build && wrangler deploy"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -33,6 +36,7 @@
     "uuid": "^9.0.0"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "wrangler": "^4.173.1"
   }
 }

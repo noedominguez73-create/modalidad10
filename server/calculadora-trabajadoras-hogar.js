@@ -6,25 +6,16 @@
  * El trabajador contribuye una pequeña parte (se deduce del salario)
  */
 
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { uma as UMA_DATA, salariosMinimos as SALARIOS_DATA, cesantiaVejez as CEAV_DATA, cuotaSocial as CUOTA_SOCIAL_DATA } from './datos.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Cargar datos de referencia
 function cargarDatos() {
-  const umaPath = path.join(__dirname, '..', 'database', 'uma.json');
-  const salariosPath = path.join(__dirname, '..', 'database', 'salarios-minimos.json');
-  const ceavPath = path.join(__dirname, '..', 'database', 'cesantia-vejez.json');
-  const cuotaSocialPath = path.join(__dirname, '..', 'database', 'cuota-social.json');
-
   return {
-    uma: JSON.parse(fs.readFileSync(umaPath, 'utf8')),
-    salarios: JSON.parse(fs.readFileSync(salariosPath, 'utf8')),
-    ceav: JSON.parse(fs.readFileSync(ceavPath, 'utf8')),
-    cuotaSocial: JSON.parse(fs.readFileSync(cuotaSocialPath, 'utf8'))
+    uma: UMA_DATA,
+    salarios: SALARIOS_DATA,
+    ceav: CEAV_DATA,
+    cuotaSocial: CUOTA_SOCIAL_DATA
   };
 }
 
