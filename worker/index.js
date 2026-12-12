@@ -14,6 +14,33 @@ import { FLUJO_DIAGNOSTICO } from '../server/rag/agent-prompt.js';
 import { LEY_SEGURO_SOCIAL, PREGUNTAS_FRECUENTES, buscarEnBaseConocimiento } from '../server/rag/knowledge-base.js';
 import { uma, salariosMinimos, cuotasImss, pensionLey73, inpc } from '../server/datos.js';
 import datosOperativos from '../knowledge-base/operativa/cuotas-imss-2025.json' with { type: 'json' };
+import PAGINA from './pagina.generated.js';
+
+// Archivos de la página (client/dist) ya decodificados, listos para responder
+const ARCHIVOS = new Map(
+  Object.entries(PAGINA).map(([ruta, { tipo, b64 }]) => [
+    ruta,
+    { tipo, cuerpo: Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)) }
+  ])
+);
+
+function servirPagina(request, path) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('método no permitido', { status: 405 });
+  }
+  const archivo = ARCHIVOS.get(path === '/' ? '/index.html' : path);
+  // Rutas desconocidas sin extensión van a la página (aplicación de una sola página)
+  const usar = archivo || (!/\.[a-z0-9]+$/i.test(path) ? ARCHIVOS.get('/index.html') : null);
+  if (!usar) return new Response('no encontrado', { status: 404 });
+  const inmutable = path.startsWith('/assets/');
+  return new Response(request.method === 'HEAD' ? null : usar.cuerpo, {
+    headers: {
+      'content-type': usar.tipo,
+      'cache-control': inmutable ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
+      'x-content-type-options': 'nosniff'
+    }
+  });
+}
 
 const MAX_CUERPO = 64 * 1024;
 
@@ -187,7 +214,7 @@ function rutaConParametro(path) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
@@ -205,6 +232,6 @@ export default {
     }
 
     // Todo lo demás es la página (archivos de client/dist)
-    return env.ASSETS.fetch(request);
+    return servirPagina(request, path);
   }
 };

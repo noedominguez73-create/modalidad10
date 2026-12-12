@@ -47,3 +47,4 @@ Thumbs.db
 # Excel temp files
 ~$*.xlsx
 ~$*.xlsm
+worker/pagina.generated.js
